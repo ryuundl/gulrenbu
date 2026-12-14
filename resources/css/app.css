@@ -1,0 +1,317 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #faf9f6;
+    color: #252820;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 24px 0;
+    background: #faf9f6;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: #8a9b68;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-menu a {
+    font-size: 14px;
+    color: #77786f;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #687c4c;
+}
+
+.nav-button,
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #687c4c;
+    color: white;
+    border-radius: 50px;
+    padding: 14px 24px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    background: #52653a;
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding-top: 50px;
+    padding-bottom: 80px;
+}
+
+.eyebrow {
+    color: #829366;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 25px 0;
+    max-width: 550px;
+}
+
+.hero-content h1 span {
+    color: #829366;
+}
+
+.hero-content p {
+    color: #77786f;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 460px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.secondary-button {
+    font-size: 14px;
+    color: #687c4c;
+    font-weight: 600;
+}
+
+.secondary-button:hover {
+    color: #3f512c;
+}
+
+/* =========================
+   HERO VISUAL
+========================= */
+
+.hero-visual {
+    min-height: 430px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-circle {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: #e8ebdc;
+}
+
+.visual-card {
+    width: 280px;
+    height: 340px;
+    padding: 35px;
+    background: #899a70;
+    border-radius: 12px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(50, 60, 35, 0.15);
+    transform: rotate(-5deg);
+}
+
+.visual-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.visual-card h2 {
+    font-size: 30px;
+    margin-top: 95px;
+    letter-spacing: 2px;
+}
+
+.visual-card p {
+    font-size: 12px;
+    margin-top: 10px;
+    opacity: 0.85;
+}
+
+.visual-decoration {
+    position: absolute;
+    right: -15px;
+    bottom: -65px;
+    font-size: 190px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.12);
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8a8c80;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding-top: 25px;
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 60px;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .hero-visual {
+        min-height: 380px;
+    }
+
+    .visual-circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .visual-card {
+        width: 240px;
+        height: 300px;
+    }
+
+    .visual-card h2 {
+        margin-top: 75px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .visual-card {
+        width: 220px;
+    }
+}
